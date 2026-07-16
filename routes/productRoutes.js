@@ -1,4 +1,5 @@
 const router = require('express').Router();
+const { protect } = require("../middleware/auth");
 
 const productController =
 require('../controllers/productController');
@@ -9,6 +10,7 @@ const {
 
 router.post(
   '/',
+  protect,
   validateProduct,
   productController.createProduct
 );
@@ -25,12 +27,13 @@ router.get(
 
 router.put(
   '/:id',
- 
+  protect,
   productController.updateProduct
 );
 
 router.delete(
   '/:id',
+  protect,
   productController.deleteProduct
 );
 

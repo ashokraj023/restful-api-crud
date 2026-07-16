@@ -1,5 +1,5 @@
 require('dotenv').config();
-
+const authRoutes = require("./routes/authRoutes");
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -17,6 +17,7 @@ mongoose.connect(process.env.MONGODB_URI)
 .catch(err => console.error(err));
 
 app.use('/products', productRoutes);
+app.use("/auth", authRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
