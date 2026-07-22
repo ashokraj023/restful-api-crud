@@ -1,3 +1,4 @@
+const upload = require("../middleware/upload");
 const router = require('express').Router();
 const { protect } = require("../middleware/auth");
 
@@ -11,6 +12,7 @@ const {
 router.post(
   '/',
   protect,
+  upload.single("image"),
   validateProduct,
   productController.createProduct
 );
@@ -21,13 +23,19 @@ router.get(
 );
 
 router.get(
+  "/search",
+  productController.searchProducts
+);
+
+router.get(
   '/:id',
   productController.getProductById
 );
 
 router.put(
-  '/:id',
+  "/:id",
   protect,
+  upload.single("image"),
   productController.updateProduct
 );
 

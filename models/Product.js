@@ -15,8 +15,17 @@ const productSchema = new mongoose.Schema({
   inStock: {
     type: Boolean,
     default: true
-  }
+  },
+
+  image: {
+  type: String,
+  default: ""
+}
 
 }, { timestamps: true });
+// Text Index for Search
+productSchema.index({
+  name: "text"
+});
 
 module.exports = mongoose.model('Product', productSchema);
